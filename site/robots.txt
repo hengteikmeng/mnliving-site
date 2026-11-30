@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mnliving.my/sitemap.xml
