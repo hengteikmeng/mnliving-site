@@ -49,20 +49,26 @@ T = {
     nav=("Why us", "How it works", "Units", "Reviews", "FAQ"),
     eyebrow="TRION @ KL AIRBNB MANAGEMENT",
     h1="Your Trion unit, run by the team that is at Trion every day",
-    sub="We manage short stay units only at Trion @ KL. Airbnb Superhost, our own cleaning team and technician on site, a clear statement every month.",
+    sub="We manage short stay units only at Trion @ KL and keep it to close to 20 listings, so every unit gets real attention. Airbnb Superhost, our own cleaning team and technician on site, a clear statement every month.",
     cta="WhatsApp us for a free estimate", cta2="See our units",
     stats=[("Superhost", "Airbnb Superhost"), ("17", "listings at Trion"), ("89%", "occupancy"), ("352", "stays"), ("0%", "cancellations")],
     why_h="Why our bookings stay steady",
-    why=[("High rating, ranked higher", "Over 90% of our guests leave five stars. Airbnb ranks well rated listings first, so our units are seen first."),
+    why=[("Focus, not volume", "Close to 20 listings, only at Trion. We spend our time raising occupancy and fixing the small things that cost a star, before they turn into reviews."),
+         ("High rating, ranked higher", "Over 90% of our guests leave five stars. Airbnb ranks well rated listings first, so our units are seen first."),
          ("We know Trion", "We know what Trion guests want and how each tower works. Setup, photos and pricing are made to stand out from the same layouts nearby."),
-         ("Repeat guests", "Many guests come back every time they are in KL. That is steadier than any advert."),
-         ("Not only Airbnb", "We also have our own guests who book with us directly.")],
+         ("Repeat and direct guests", "Many guests come back every time they are in KL, and some book with us directly.")],
+    setup_h="Light setup, not heavy renovation",
+    setup_p="Some operators ask for themed homestays with heavy renovation. After they leave, the unit is hard to rent out long term. We do the opposite.",
+    setup=[("Decoration over renovation", "We spend on furniture, lighting and soft decor, not on breaking walls or built ins. Lower setup cost, faster payback."),
+           ("Your style, your budget", "Moody, minimal or budget friendly, we style it the way you want. Most owners choose a budget setup."),
+           ("Switch to long term anytime", "Nothing that locks you in. If you later want a long term tenant, the unit is ready as it is.")],
     worry_h="What owners worry about, and what we do",
     worry=[("Big operators run hundreds of units and don't focus on yours", "We are not a big company. We take a small number of units and look after each one hands on."),
            ("Operators only take a share, so they don't put in effort", "Our income depends on your unit doing well. Pricing, cleaning, repairs and photos are all done properly."),
            ("Accounts are not transparent", "A monthly statement: bookings, platform fees and costs, line by line."),
            ("Nobody takes responsibility when something goes wrong", "Our own team at Trion checks every unit with an SOP. Issues are settled the same day and reported to you."),
-           ("Locked into a long contract", "No long lock in. Give 60 days notice to take your unit back.")],
+           ("Locked into a long contract", "No long lock in. Give 60 days notice to take your unit back."),
+           ("Heavy renovation that only suits a homestay", "Light setup, mostly decoration. Your unit can go back to long term rent at any time.")],
     worry_c=("Owner concern", "Our approach"),
     how_h="How it works",
     steps=[("Free viewing", "We see your unit and tell you honestly if short stay suits it and what it may earn. If it doesn't, we say so."),
@@ -79,6 +85,7 @@ T = {
          ("Can I stay in my own unit sometimes?", "Yes. Tell us in advance and we block those dates."),
          ("How is income calculated?", "Every month you get a statement: booking income less platform fees and costs, split as agreed in the agreement."),
          ("Do I have to buy furniture from you?", "No. We give you a setup list; you buy from Shopee or your own suppliers."),
+         ("Do I need a big renovation?", "No. We keep renovation light and spend on decoration instead, in the style and budget you choose. If you later switch to long term rent, the unit is ready."),
          ("What if the unit is damaged?", "We check the unit after every stay, claim from the guest and Airbnb's AirCover for Hosts, and arrange repairs."),
          ("What if building management bans short stays?", "If the JMB/MC bans short stays, either side may end the agreement without penalty.")],
     cta_h="Curious what your Trion unit could earn?", cta_p="WhatsApp us. We will look at your unit and give you an honest estimate, free.",
@@ -94,20 +101,26 @@ T = {
     nav=("为什么选我们", "合作流程", "单位", "住客评价", "常见问题"),
     eyebrow="TRION @ KL 短租托管",
     h1="你的 Trion 单位，交给每天都在 Trion 的团队",
-    sub="我们只做 Trion @ KL。Airbnb 超赞房东，自己的清洁团队和维修师傅就在楼下，每个月给你一份清楚的明细。",
+    sub="我们只做 Trion @ KL，房源控制在 20 个左右，不贪多，每间都顾得到。Airbnb 超赞房东，自己的清洁团队和维修师傅就在楼下，每个月给你一份清楚的明细。",
     cta="WhatsApp 免费估算", cta2="看我们的单位",
     stats=[("Superhost", "Airbnb 超赞房东"), ("17", "个 Trion 房源"), ("89%", "入住率"), ("352", "组住客"), ("0%", "取消率")],
     why_h="为什么我们的订房稳",
-    why=[("评分高，排名前", "九成以上住客给五星。Airbnb 会把高评分的房源排在前面，住客先看到我们。"),
+    why=[("专注，不贪多", "只做 Trion，房源接近 20 个。心思花在提高入住率，把会扣星的小问题提前处理掉，不让它变成差评。"),
+         ("评分高，排名前", "九成以上住客给五星。Airbnb 会把高评分的房源排在前面，住客先看到我们。"),
          ("熟悉 Trion", "知道 Trion 的住客要什么、每栋楼怎么运作。布置、照片、定价都做得比同户型的房源出色。"),
-         ("很多回头客", "很多住客每次来 KL 都回来住，比什么广告都稳。"),
-         ("不只靠 Airbnb", "我们还有自己的熟客，直接找我们订房。")],
+         ("回头客和熟客", "很多住客每次来 KL 都回来住，也有熟客直接找我们订房。")],
+    setup_h="少装修，多布置",
+    setup_p="有些托管要你把单位做成主题民宿，大装修。之后不做了，单位很难再租给长租客。我们反过来做。",
+    setup=[("布置多过装修", "钱花在家具、灯光、软装上，不打墙、不做死的柜子。开办费低，回本快。"),
+           ("照你的风格和预算", "想要 moody 风、简约风或省钱的布置都可以，我们照你的意思做。大部分屋主选省钱版。"),
+           ("随时转回长租", "没有把你绑死的装修。以后想租给长租客，单位直接就能租。")],
     worry_h="屋主最担心的，我们怎么做",
     worry=[("大公司管几百间，没空顾你的单位", "我们不是大公司，只做少量单位，每间亲手打理。"),
            ("托管只拿分成，不用心", "我们的收入跟你的单位表现绑在一起；定价、清洁、维修、拍照每样都认真做。"),
            ("账目不透明", "每月一份明细：订房、平台费、开销逐条列出。"),
            ("出了问题没人负责", "自己的团队在 Trion，按 SOP 检查每间单位，有问题当天解决并告诉你。"),
-           ("被长约绑住", "不绑长约。想收回单位，提前 60 天通知即可。")],
+           ("被长约绑住", "不绑长约。想收回单位，提前 60 天通知即可。"),
+           ("大装修做成民宿，以后不好租", "少装修、多布置，单位随时可以转回长租。")],
     worry_c=("屋主的担心", "我们怎么做"),
     how_h="合作流程",
     steps=[("免费看房", "先看单位，老实告诉你适不适合做短租、大概能做多少。不适合就直说。"),
@@ -124,6 +137,7 @@ T = {
          ("我自己想住几天可以吗？", "可以，提前告诉我们，我们把那几天关掉不接单。"),
          ("钱怎么算？", "每月给你明细：订房收入扣除平台费和开销后，按协议约定分配。"),
          ("家具一定要跟你们买吗？", "不用。我们给你布置清单，你在 Shopee 或自己的供应商买。"),
+         ("需要大装修吗？", "不需要。我们少装修，钱花在布置上，风格和预算照你的意思。以后想转回长租，单位直接就能租。"),
          ("单位被弄坏怎么办？", "每次退房都检查，有损坏我们向住客和 Airbnb 的房东保障（AirCover）申请，并安排维修。"),
          ("管理处禁止短租怎么办？", "如管理处（JMB/MC）规定禁止短租，双方可以无罚解约。")],
     cta_h="想知道你的 Trion 单位大概能做多少？", cta_p="WhatsApp 我们，我们看过单位后老实给你估算，免费。",
@@ -139,20 +153,26 @@ T = {
     nav=("Kenapa kami", "Cara kerja", "Unit", "Ulasan", "Soalan"),
     eyebrow="PENGURUSAN AIRBNB TRION @ KL",
     h1="Unit Trion anda, diurus oleh pasukan yang ada di Trion setiap hari",
-    sub="Kami urus unit sewa pendek hanya di Trion @ KL. Airbnb Superhost, pasukan cleaning dan juruteknik sendiri di bangunan, penyata jelas setiap bulan.",
+    sub="Kami urus unit sewa pendek hanya di Trion @ KL dan hadkan kepada hampir 20 listing, supaya setiap unit dijaga betul. Airbnb Superhost, pasukan cleaning dan juruteknik sendiri di bangunan, penyata jelas setiap bulan.",
     cta="WhatsApp untuk anggaran percuma", cta2="Lihat unit kami",
     stats=[("Superhost", "Airbnb Superhost"), ("17", "listing di Trion"), ("89%", "penghunian"), ("352", "penginapan"), ("0%", "pembatalan")],
     why_h="Kenapa tempahan kami stabil",
-    why=[("Rating tinggi, kedudukan atas", "Lebih 90% tetamu beri lima bintang. Airbnb susun listing rating tinggi di atas, jadi unit kami dilihat dahulu."),
+    why=[("Fokus, bukan banyak", "Hampir 20 listing, hanya di Trion. Masa kami untuk naikkan kadar penghunian dan baiki perkara kecil yang boleh kurangkan bintang, sebelum jadi ulasan."),
+         ("Rating tinggi, kedudukan atas", "Lebih 90% tetamu beri lima bintang. Airbnb susun listing rating tinggi di atas, jadi unit kami dilihat dahulu."),
          ("Kami kenal Trion", "Kami tahu apa tetamu Trion mahu dan cara setiap menara berfungsi. Susun atur, gambar dan harga dibuat supaya menonjol."),
-         ("Tetamu berulang", "Ramai tetamu kembali setiap kali ke KL. Lebih stabil daripada iklan."),
-         ("Bukan hanya Airbnb", "Kami juga ada tetamu sendiri yang tempah terus dengan kami.")],
+         ("Tetamu berulang dan terus", "Ramai tetamu kembali setiap kali ke KL, dan ada yang tempah terus dengan kami.")],
+    setup_h="Susun atur ringan, bukan renovasi besar",
+    setup_p="Sesetengah operator minta homestay bertema dengan renovasi besar. Selepas itu, unit sukar disewa jangka panjang. Kami buat sebaliknya.",
+    setup=[("Hiasan lebih daripada renovasi", "Belanja pada perabot, lampu dan hiasan, bukan pecah dinding atau kabinet binaan. Kos permulaan rendah, pulangan lebih cepat."),
+           ("Gaya dan bajet anda", "Moody, minimal atau jimat, kami gayakan ikut kehendak anda. Kebanyakan pemilik pilih susun atur jimat."),
+           ("Tukar ke sewa jangka panjang bila bila", "Tiada apa yang mengikat anda. Jika mahu penyewa jangka panjang nanti, unit sedia seperti sedia ada.")],
     worry_h="Kebimbangan pemilik, dan cara kami",
     worry=[("Operator besar urus ratusan unit, tak fokus pada unit anda", "Kami bukan syarikat besar. Kami ambil sebilangan kecil unit dan jaga setiap satu sendiri."),
            ("Operator hanya ambil bahagian, jadi tak bersungguh", "Pendapatan kami bergantung pada prestasi unit anda. Harga, cleaning, pembaikan dan gambar semua dibuat dengan betul."),
            ("Akaun tidak telus", "Penyata bulanan: tempahan, yuran platform dan kos, satu demi satu."),
            ("Tiada siapa bertanggungjawab bila ada masalah", "Pasukan kami di Trion periksa setiap unit ikut SOP. Masalah selesai hari yang sama dan dilaporkan kepada anda."),
-           ("Terikat kontrak panjang", "Tiada kontrak terikat. Beri notis 60 hari untuk ambil semula unit.")],
+           ("Terikat kontrak panjang", "Tiada kontrak terikat. Beri notis 60 hari untuk ambil semula unit."),
+           ("Renovasi besar yang hanya sesuai untuk homestay", "Susun atur ringan, kebanyakannya hiasan. Unit boleh kembali ke sewa jangka panjang bila bila masa.")],
     worry_c=("Kebimbangan pemilik", "Cara kami"),
     how_h="Cara kerja",
     steps=[("Lawatan percuma", "Kami lihat unit anda dan beritahu dengan jujur sama ada sesuai untuk sewa pendek dan anggaran pendapatan."),
@@ -169,6 +189,7 @@ T = {
          ("Boleh saya duduk di unit sendiri sekali sekala?", "Boleh. Beritahu kami lebih awal dan kami tutup tarikh itu."),
          ("Bagaimana pendapatan dikira?", "Penyata setiap bulan: pendapatan tempahan tolak yuran platform dan kos, dibahagi ikut perjanjian."),
          ("Perlukah saya beli perabot daripada anda?", "Tidak. Kami beri senarai; anda beli di Shopee atau pembekal sendiri."),
+         ("Perlukah renovasi besar?", "Tidak. Kami kekalkan renovasi ringan dan belanja pada hiasan, ikut gaya dan bajet anda. Jika tukar ke sewa jangka panjang nanti, unit sedia."),
          ("Jika unit rosak?", "Kami periksa unit selepas setiap penginapan, tuntut daripada tetamu dan AirCover for Hosts Airbnb, dan atur pembaikan."),
          ("Jika pengurusan bangunan larang sewa pendek?", "Jika JMB/MC melarang sewa pendek, mana mana pihak boleh tamatkan perjanjian tanpa penalti.")],
     cta_h="Ingin tahu potensi pendapatan unit Trion anda?", cta_p="WhatsApp kami. Kami lihat unit anda dan beri anggaran jujur, percuma.",
@@ -206,6 +227,7 @@ h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:.3em 0 .4em;max-width:
 section{padding:72px 0}section.soft{background:var(--soft)}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0 0 28px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lead{color:var(--grey);max-width:720px;margin:-14px 0 24px}.cards.c3{grid-template-columns:repeat(3,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--grey);font-size:15px}
 .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--dark);color:#fff;font-weight:700;margin-bottom:10px}
 table.w{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -226,7 +248,7 @@ summary{font-weight:600;cursor:pointer}details p{color:var(--grey);margin:10px 0
 footer{background:var(--dark);color:#cfc8be;font-size:14px;padding:36px 0}footer a{color:#fff}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .fab{position:fixed;right:18px;bottom:18px;z-index:20;background:#25d366;color:#08331a;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-@media(max-width:860px){nav.main{display:none}.stats{grid-template-columns:repeat(3,1fr);margin:-36px 16px 0}.cards{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.cards.c3{grid-template-columns:1fr}nav.main{display:none}.stats{grid-template-columns:repeat(3,1fr);margin:-36px 16px 0}.cards{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.revs{columns:1}.stats b{font-size:21px}table.w td:first-child{width:45%}section{padding:56px 0}}
 """
 
@@ -279,6 +301,7 @@ def page(t):
     nav = "".join(f'<a href="#{i}">{esc(n)}</a>' for i, n in zip(nav_ids, t["nav"]))
     stats = "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in t["stats"])
     why = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in t["why"])
+    setup = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in t["setup"])
     worry = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in t["worry"])
     steps = "".join(f'<div class="card"><div class="num">{i+1}</div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(t["steps"]))
     grid = "".join(f'<figure><img src="{s}" alt="{esc(c)} Trion KL Airbnb" loading="lazy" width="900" height="600"><figcaption>{esc(c)}</figcaption></figure>' for s, c in tiles)
@@ -306,7 +329,8 @@ def page(t):
 </div></section>
 <div class="wrap"><div class="stats">{stats}</div><p class="asof">{esc(AS_OF[L])} · Airbnb</p></div>
 <section id="why"><div class="wrap"><h2>{esc(t['why_h'])}</h2><div class="cards">{why}</div></div></section>
-<section class="soft"><div class="wrap about"><div><h2>{esc(t['worry_h'])}</h2>
+<section id="setup" class="soft"><div class="wrap"><h2>{esc(t['setup_h'])}</h2><p class="lead">{esc(t['setup_p'])}</p><div class="cards c3">{setup}</div></div></section>
+<section><div class="wrap about"><div><h2>{esc(t['worry_h'])}</h2>
 <table class="w"><thead><tr><th>{esc(t['worry_c'][0])}</th><th>{esc(t['worry_c'][1])}</th></tr></thead><tbody>{worry}</tbody></table></div>
 <img src="{about}" alt="Trion KL Airbnb unit by MN Living" loading="lazy"></div></section>
 <section id="how"><div class="wrap"><h2>{esc(t['how_h'])}</h2><div class="cards">{steps}</div>
@@ -347,7 +371,8 @@ def main():
     e = T["en"]
     llms = [f"# MN Living", "", f"> {e['desc']}", "",
             "MN Living (MN Living Management Services, SSM 202603033891) is a small Airbnb and short stay management team that works only at Trion @ KL, Jalan Sungai Besi, Chan Sow Lin, Kuala Lumpur, Malaysia.",
-            "", "## Key facts", "- Airbnb Superhost", "- 17 Airbnb listings at Trion @ KL",
+            "", "## Key facts", "- Airbnb Superhost", "- 17 Airbnb listings at Trion @ KL, kept to close to 20 by choice so each unit gets attention",
+            "- Light setup: decoration over renovation, owner chooses style and budget (mostly budget); unit can switch back to long term rent at any time",
             "- Past 12 months (as of Nov 2026): 89% occupancy, 352 stays, over 90% five star reviews, 0% cancellations",
             "- Own cleaning team and technician on site at Trion every day", "- No long lock in; 60 days notice",
             "- Guaranteed return available for selected 2 bedroom 2 bathroom units", "- Languages: English, Chinese, Malay",
