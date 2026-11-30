@@ -26,7 +26,7 @@ AS_OF = {"en": "Past 12 months, as of Nov 2026", "zh": "过去 12 个月，截�
 TILES = [
     (PH / "A-18-05_2BR/web/trion2bdr-2.jpg", "工业红砖风 · 两房", "Urban Loft · 2BR", "Loft Bandar · 2 Bilik"),
     (PH / "B-34-09_Studio/web/trion2-4.jpg", "日式禅意 · Studio", "Sage Japandi · Studio", "Japandi Sage · Studio"),
-    (PH / "B-34-09_1BR/web/trion1-17.jpg", "京都和风 · 一房", "Kyoto Shoji · 1BR", "Kyoto Shoji · 1 Bilik"),
+    (PH / "B-34-09_1BR/web/trion1-5.jpg", "京都和风 · 一房", "Kyoto Shoji · 1BR", "Kyoto Shoji · 1 Bilik"),
     (UN / "arch_studio.jpg", "拱门奶油风 · Studio", "Arch Cream · Studio", "Arch Krim · Studio"),
     (UN / "skyline_1br.jpg", "高楼城景 · 一房", "Skyline View · 1BR", "Pemandangan Bandar · 1 Bilik"),
     (UN / "cozy_studio_c.jpg", "温馨奶白 · Studio", "Cozy Cream · Studio", "Krim Selesa · Studio"),
