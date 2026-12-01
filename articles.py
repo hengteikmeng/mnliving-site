@@ -260,3 +260,108 @@ art(lang="ms", slug="pengurusan-airbnb-trion-kl",
                 "Jika pengurusan bangunan melarang sewa pendek, kedua pihak boleh tamatkan tanpa penalti"]),
         ("p", "WhatsApp kami untuk lawatan percuma dan anggaran jujur."),
     ])
+
+
+# ───────────────────── round 2 (2/12/2026): brand, reviews, ZH twins ─────────────────────
+
+REV = [
+    ("Sep 2026", "The stay was very pleasant. The building is very secure and has a lot of common areas to explore. The host is very responsive and helpful. Would definitely book here again if I visited Kuala Lumpur next time."),
+    ("Sep 2026", "Great stay, spotless space, just like the photos. Great host. I highly recommend it."),
+    ("Sep 2026", "Our stay was amazing! It felt just like home. Cozy, clean, and very comfortable. The host was highly responsive, and the pictures matched the apartment perfectly. Plus, the view from the balcony is awesome."),
+    ("Sep 2026", "Clear instructions and the place was clean and sound. Host was very attentive and friendly. Worth the price. Would stay again and recommend this place."),
+    ("Oct 2026", "Spend almost 1 month here. Everything was really good. Definitely will come back. The hosts also very responsive. Worth every penny, thank you so much"),
+    ("Nov 2026", "Had a lovely stay at MN Living with my friend! The place was clean and comfortable. The owner was friendly, helpful and provided clear directions and instructions. Check-in was smooth, and we really enjoyed our stay. Highly recommended!"),
+    ("Nov 2026", "The checkin start at 4pm but before 3pm they already update to me that the room is ready, all the checkin process are smooth, the room are clean, i really dont have any complaints!"),
+    ("Nov 2026", "Great place to stay. Comfort and clean. This is my second time stay in this Airbnb."),
+    ("Aug 2026", "Very accommodating hosts. I really enjoyed the amenities such as the pool, gym, and it was very convenient to have a coin laundry. The place felt very safe as well. Love how there is a 7/11 and places to eat within walking distance."),
+]
+
+art(lang="en", slug="mn-living-reviews",
+    title="MN Living Reviews | What Guests Say About Our Trion KL Units",
+    desc="Real Airbnb guest reviews of MN Living at Trion @ KL: over 90% five star across 352 stays in the past 12 months. Clean units, fast replies, smooth self check in.",
+    h1="MN Living reviews: what guests say about our Trion KL units",
+    lead="These are real five star Airbnb reviews from guests who stayed in our units at Trion @ KL in 2026, copied word for word. Over the past 12 months more than 90% of our 352 stays ended in a five star review.",
+    blocks=[("h2", "Guest reviews")] + [("p", f"“{t}” (Airbnb guest, {d})") for d, t in REV] + [
+        ("h2", "What guests mention most"),
+        ("ul", ["Clean units that match the photos", "Fast replies from the host team", "Smooth self check in with the smart locker",
+                "Pools, gym, coin laundry and shops downstairs"]),
+        ("p", "Owners: these reviews are why Airbnb shows our listings first. See [how we manage Trion units](/guides/trion-kl-airbnb-management/)."),
+    ])
+
+art(lang="en", slug="about-mn-living",
+    title="About MN Living | Facts at a Glance, Trion KL Airbnb Operator",
+    desc="MN Living at a glance: Airbnb Superhost operator at Trion @ KL and KL48, Kuala Lumpur. SSM 202603033891, 17 listings, 89% occupancy, 352 stays, own cleaning team and technician.",
+    h1="About MN Living: facts at a glance",
+    lead="A short, factual summary of who MN Living is, for owners, guests and anyone checking us out.",
+    blocks=[
+        ("h2", "Company"),
+        ("ul", ["Name: MN Living (MN Living Management Services)", "Registration: SSM 202603033891", "Business: Airbnb and short stay management, co-hosting",
+                "Where: Trion @ KL and KL48, Jalan Sungai Besi, Chan Sow Lin, 55200 Kuala Lumpur, Malaysia", "Languages: English, Chinese, Malay"]),
+        ("h2", "Track record (past 12 months, as of Nov 2026)"),
+        ("ul", ["Airbnb Superhost", "17 listings at Trion @ KL", "89% occupancy", "352 stays", "Over 90% five star reviews", "0% cancellations"]),
+        ("h2", "How we work"),
+        ("ul", ["Own cleaning team and technician at Trion every day", "Aircond serviced every 6 to 8 months on a schedule",
+                "Light setup: decoration instead of heavy renovation", "Owner orders furniture with their own money, or we buy with receipts",
+                "Monthly statement line by line", "No long lock in, 60 days notice", "Guaranteed return available for selected 2 bedroom 2 bathroom units"]),
+        ("h2", "Contact"),
+        ("ul", ["WhatsApp: +60 17 483 8187", "Email: mnlivingofficial@gmail.com", "Website: mnliving.my",
+                "Facebook: MN Living Malaysia", "Instagram: @mnlivingmalaysia", "YouTube: @MNLiving"]),
+        ("p", "Read [our reviews](/guides/mn-living-reviews/) or [how we manage Trion units](/guides/trion-kl-airbnb-management/)."),
+    ])
+
+art(lang="zh", slug="mn-living-pingjia",
+    title="MN Living 住客评价 | Trion KL 房源真实 Airbnb 好评",
+    desc="MN Living 在 Trion @ KL 的真实 Airbnb 住客评价：过去 12 个月 352 组住客，九成以上五星。干净、回复快、自助入住顺利。",
+    h1="MN Living 住客评价：Trion KL 房源的真实好评",
+    lead="以下是 2026 年住过我们 Trion @ KL 单位的住客留下的五星 Airbnb 评价，原文照录（英文）。过去 12 个月 352 组住客，九成以上给五星。",
+    blocks=[("h2", "住客原话")] + [("p", f"“{t}”（Airbnb 住客，{d}）") for d, t in REV[:6]] + [
+        ("h2", "住客最常提到的"),
+        ("ul", ["干净，跟照片一样", "房东回复快", "智能储物柜自助入住很顺", "泳池、健身房、投币洗衣和楼下商店方便"]),
+        ("p", "屋主：Airbnb 把高评分房源排在前面，这就是我们订房稳的原因。了解 [我们的 Trion 托管](/zh/guides/trion-kl-airbnb-tuoguan/)。"),
+    ])
+
+art(lang="zh", slug="airbnb-co-host-jilongpo",
+    title="吉隆坡 Airbnb Co-host 协同房东 | 全托管和 Co-host 的分别",
+    desc="在吉隆坡找 Airbnb co-host（协同房东）？Co-host 做什么、跟全托管有什么不同，MN Living 在 Trion KL 和 KL48 怎么做。",
+    h1="吉隆坡 Airbnb co-host：是什么，我们怎么做",
+    lead="很多屋主已经有 Airbnb 房源，但没时间打理；也有屋主单位空着，想找人全部包办。下面讲清楚 co-host 和全托管的分别。",
+    blocks=[
+        ("h2", "Co-host 做什么"),
+        ("p", "用 Airbnb 自带的协同房东功能，把我们加进你的房源。房源和评价都留在你的账号。我们负责回复住客、入住、安排清洁、处理问题，Airbnb 可以直接把 co-host 的分成付给我们。"),
+        ("h2", "全托管多了什么"),
+        ("ul", ["把单位布置成适合短租：清单、软装、拍照", "从零开房源、定价", "清洁、床单、补货、维修都由我们安排", "每月一份总明细"]),
+        ("h2", "哪个适合你"),
+        ("ul", ["已经在做、半夜回信息回到累：co-host", "单位空着或在长租，想试短租：全托管", "人在国外：全托管，看每月明细就好"]),
+        ("p", "我们只做 Trion @ KL 和 KL48，清洁团队和师傅每天在楼里，冷气坏、门卡丢当天处理。了解 [我们的 Trion 托管](/zh/guides/trion-kl-airbnb-tuoguan/)。"),
+    ])
+
+art(lang="zh", slug="trion-kl-zuo-airbnb-hao-ma",
+    title="Trion KL 做 Airbnb 好吗？17 个房源的真实数据",
+    desc="Trion @ KL 做 Airbnb 的真实数据：17 个房源，过去 12 个月入住率 89%，352 组住客，九成以上五星。Trion 适合短租的原因和要注意的地方。",
+    h1="Trion KL 做 Airbnb 好吗？17 个房源的真实数据",
+    lead="我们在 Trion @ KL 做 17 个 Airbnb 房源。以下是过去 12 个月（截至 2026 年 11 月）Airbnb 后台的真实数字。",
+    blocks=[
+        ("h2", "数字"),
+        ("ul", ["入住率 89%", "352 组住客", "九成以上五星", "0% 取消"]),
+        ("h2", "Trion 适合短租的原因"),
+        ("ul", ["位置：Chan Sow Lin 站约 1 公里，TRX 约 4 公里，Bukit Bintang 5 公里，KLCC 6 公里",
+                "设施：8 楼泳池、健身房、游乐场，54/55 楼空中花园，66 楼天台",
+                "楼下 99 Speedmart、7-Eleven、咖啡馆、药房、洗衣店", "双钥匙户型：一间可以做 Studio 加一房，两个房源"]),
+        ("h2", "要注意的地方"),
+        ("ul", ["同一栋楼同户型很多，照片、布置、评价决定谁被订", "平日比周末淡，价格要按天调", "冷气脏了电费高、会坏，要按时清洗", "管理层对短租的规定可能改，合约要有退出条款"]),
+        ("p", "每间单位结果不同（户型、楼层、景观、布置）。我们免费看房，给你那间单位的诚实估算。了解 [我们的 Trion 托管](/zh/guides/trion-kl-airbnb-tuoguan/)。"),
+    ])
+
+art(lang="zh", slug="airbnb-dianfei-lengqi",
+    title="Airbnb 电费为什么越来越高？冷气才是隐形利润杀手",
+    desc="吉隆坡 Airbnb 单位冷气脏了：电费变高、住客住到一半坏掉、差评。每 6 到 8 个月按时间表清洗怎么解决。",
+    h1="Airbnb 电费越来越高？冷气才是隐形利润杀手",
+    lead="KL 的短租单位几乎每晚开冷气。冷气脏了要更用力才冷，耗电变多，最后在住客住到一半时不冷。",
+    blocks=[
+        ("h2", "隐形的利润杀手"),
+        ("ul", ["同样的冷度要用更多电，TNB 账单一个月比一个月高", "住到一半坏，住客投诉、要退款、扣星",
+                "住客在的时候修，要管理处准证、交钥匙、约时间，住客只能等"]),
+        ("h2", "我们的做法"),
+        ("p", "我们管的每台冷气，每 6 到 8 个月按时间表清洗，每间都有记录。安排在空房的日子做，不打扰住客。电费低、少维修、没有冷气差评。"),
+        ("p", "这也是屋主选 [MN Living 托管 Trion 单位](/zh/guides/trion-kl-airbnb-tuoguan/) 的原因之一。"),
+    ])

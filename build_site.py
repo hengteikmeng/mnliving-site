@@ -376,6 +376,7 @@ def page(t):
 </body></html>"""
 
 
+INDEXNOW_KEY = "3f9c1e7a5b2d4c6e8a0b1d2f4e6a8c0b"
 GUIDES_H = {"en": "Guides for owners and guests", "zh": "屋主和住客指南", "ms": "Panduan untuk pemilik dan tetamu"}
 READ = {"en": "Read", "zh": "阅读", "ms": "Baca"}
 HOME = {"en": "Home", "zh": "首页", "ms": "Utama"}
@@ -504,7 +505,13 @@ def main():
         (d / "index.html").write_text(article_page(a), encoding="utf-8")
     (OUT / "CNAME").write_text("mnliving.my\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    # search engines AND AI answer engines are welcome to read everything (Vincent 2/12/2026: SEO + AIEO)
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+            "PerplexityBot", "Google-Extended", "Applebot", "DuckDuckBot"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n"
+    (OUT / "robots.txt").write_text(robots + f"Sitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    # IndexNow (Bing, Yandex, Seznam...): key file at the root
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     locs = [T[k]["path"] for k in T] + [guides_path(k) for k in T] + [art_path(a) for a in ARTICLES]
     urls = "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in locs)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
@@ -521,6 +528,21 @@ def main():
     llms += [f"- {q} {a}" for q, a in e["faq"]]
     llms += ["", "## Guides"] + [f"- [{a['h1']}]({DOMAIN}{art_path(a)}): {a['desc']}" for a in ARTICLES]
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
+    # llms-full.txt: every guide in plain text, so AI answer engines can quote us accurately
+    full = ["# MN Living: full guides (plain text)", "", f"> {e['desc']}", ""]
+    for a in ARTICLES:
+        full += [f"## {a['h1']}", f"URL: {DOMAIN}{art_path(a)}", "", a["lead"], ""]
+        for b in a["blocks"]:
+            txt = re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r"\1", b[1]) if b[0] in ("h2", "p") else None
+            if b[0] == "h2":
+                full += [f"### {txt}"]
+            elif b[0] == "p":
+                full += [txt, ""]
+            elif b[0] == "ul":
+                full += [f"- {re.sub(r'\[([^\]]+)\]\((/[^)]*)\)', r'\1', i)}" for i in b[1]] + [""]
+        for q, x in a.get("faq") or []:
+            full += [f"Q: {q}", f"A: {x}", ""]
+    (OUT / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
     (OUT / "404.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><a href="/">MN Living</a>', encoding="utf-8")
     print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
 
