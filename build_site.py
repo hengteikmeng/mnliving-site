@@ -4,7 +4,8 @@ Facts (checked 30/11/2026, Airbnb host dashboard, past 365 days): Superhost, 17 
 89% occupancy, 352 stays, 91.8% five star, 0% cancellation. Public site: no guarantee amount,
 no split %, no cleaning fee, no guest screening claim, no room swap, no "low season monthly".
 """
-import json, shutil
+import json, re, shutil
+from articles import A as ARTICLES, UPDATED
 from pathlib import Path
 from PIL import Image
 
@@ -44,7 +45,7 @@ ABOUT = PH / "B-34-09_1BR/web/trion1-17.jpg"
 T = {
 "en": dict(
     lang="en", path="/", htmllang="en",
-    title="Trion KL & KL48 Airbnb Management | MN Living, Superhost operator",
+    title="MN Living | Trion KL & KL48 Airbnb Operator, Superhost Management",
     desc="MN Living manages Airbnb units at Trion @ KL and now KL48 next door (Jalan Sungai Besi, Chan Sow Lin). Superhost, 17 listings, 89% occupancy in the past 12 months. Own cleaning team and technician on site. Guaranteed return for selected 2R2B units.",
     nav=("Why us", "How it works", "Units", "Reviews", "FAQ"),
     eyebrow="TRION @ KL · KL48 AIRBNB MANAGEMENT",
@@ -264,6 +265,13 @@ summary{font-weight:600;cursor:pointer}details p{color:var(--grey);margin:10px 0
 footer{background:var(--dark);color:#cfc8be;font-size:14px;padding:36px 0}footer a{color:#fff}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .fab{position:fixed;right:18px;bottom:18px;z-index:20;background:#25d366;color:#08331a;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.art{max-width:760px;margin:0 auto;padding:48px 20px 24px}.art h1{font-size:clamp(28px,4.2vw,40px);color:var(--ink)}
+.art .lead{font-size:18px;color:var(--grey);margin:0 0 24px;max-width:none}.art h2{font-size:24px;margin:34px 0 12px}
+.art p,.art li{font-size:17px}.art ul{padding-left:22px}.art li{margin:6px 0}.art a{color:var(--acc)}
+.crumb{font-size:13px;color:var(--grey)}.crumb a{color:var(--grey)}.upd{font-size:13px;color:var(--grey)}
+.ctabox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;margin:34px 0}
+.glist{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.glist a{text-decoration:none}.glist .card:hover{border-color:var(--acc)}
+@media(max-width:860px){.glist{grid-template-columns:1fr}}
 @media(max-width:860px){.cards.c3{grid-template-columns:1fr}nav.main{display:none}.stats{grid-template-columns:repeat(3,1fr);margin:-36px 16px 0}.cards{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.revs{columns:1}.stats b{font-size:21px}table.w td:first-child{width:45%}section{padding:56px 0}}
 """
@@ -300,7 +308,7 @@ def page(t):
     wa1 = wa(WA1, t["wa_text"])
     ld = [{
         "@context": "https://schema.org", "@type": "ProfessionalService", "@id": DOMAIN + "/#org",
-        "name": "MN Living", "legalName": "MN Living Management Services", "url": DOMAIN + "/",
+        "name": "MN Living", "alternateName": ["MN Living KL", "MN Living Trion", "MN Living Management Services"], "legalName": "MN Living Management Services", "url": DOMAIN + "/",
         "logo": DOMAIN + "/img/logo.png", "image": DOMAIN + hero,
         "description": T["en"]["desc"], "telephone": "+" + WA1, "email": EMAIL,
         "areaServed": [{"@type": "Place", "name": "KL48, Jalan Sungai Besi, Kuala Lumpur"}, {"@type": "Place", "name": "Trion @ KL, Jalan Sungai Besi, Chan Sow Lin, Kuala Lumpur",
@@ -354,6 +362,7 @@ def page(t):
 <div class="guar" style="margin-top:28px"><div><h2>{esc(t['g_h'])}</h2><p>{esc(t['g_p'])}</p></div><a class="btn wa" href="{wa1}" rel="nofollow">💬 WhatsApp</a></div></div></section>
 <section id="units" class="soft"><div class="wrap"><h2>{esc(t['units_h'])}</h2><div class="grid">{grid}</div></div></section>
 <section id="reviews"><div class="wrap"><h2>{esc(t['rev_h'])}</h2><p class="note">{esc(t['rev_note'])}</p><div class="revs">{rv}</div></div></section>
+<section id="guides"><div class="wrap"><h2>{esc(GUIDES_H[L])}</h2><div class="glist">{guide_cards(L)}</div></div></section>
 <section id="faq" class="soft"><div class="wrap"><h2>{esc(t['faq_h'])}</h2>{faq}</div></section>
 <section class="cta"><div class="wrap"><h2>{esc(t['cta_h'])}</h2><p>{esc(t['cta_p'])}</p>
 <a class="btn wa" href="{wa1}" rel="nofollow">💬 WhatsApp +60 17 483 8187</a>
@@ -362,9 +371,114 @@ def page(t):
 </main>
 <footer><div class="wrap row"><div><b style="color:#fff">MN Living</b><br>{esc(t['foot'])}<br><small>{esc(t['fine'])}</small></div>
 <div>WhatsApp <a href="https://wa.me/{WA1}">+60 17 483 8187</a> · <a href="https://wa.me/{WA2}">+60 11 1553 3366</a><br>
-<a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{SAME_AS[0]}">Facebook</a> · <a href="{SAME_AS[1]}">Instagram</a> · <a href="{SAME_AS[2]}">YouTube</a></div></div></footer>
+<a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{guides_path(L)}">{esc(GUIDES_H[L])}</a> · <a href="{SAME_AS[0]}">Facebook</a> · <a href="{SAME_AS[1]}">Instagram</a> · <a href="{SAME_AS[2]}">YouTube</a></div></div></footer>
 <a class="fab" href="{wa1}" rel="nofollow">💬 WhatsApp</a>
 </body></html>"""
+
+
+GUIDES_H = {"en": "Guides for owners and guests", "zh": "屋主和住客指南", "ms": "Panduan untuk pemilik dan tetamu"}
+READ = {"en": "Read", "zh": "阅读", "ms": "Baca"}
+HOME = {"en": "Home", "zh": "首页", "ms": "Utama"}
+UPD = {"en": "Updated", "zh": "更新", "ms": "Dikemas kini"}
+CTA = {"en": ("Own a unit at Trion or KL48?", "WhatsApp us for a free viewing and an honest estimate.", "Hi MN Living, I read your guide and would like an estimate for my unit."),
+       "zh": ("在 Trion 或 KL48 有单位？", "WhatsApp 我们免费看房、诚实估算。", "Hi MN Living，我看了你们的文章，想估算一下我的单位。"),
+       "ms": ("Ada unit di Trion atau KL48?", "WhatsApp kami untuk lawatan percuma dan anggaran jujur.", "Hi MN Living, saya baca panduan anda dan mahu anggaran untuk unit saya.")}
+
+
+def guides_path(L):
+    return {"en": "/guides/", "zh": "/zh/guides/", "ms": "/ms/panduan/"}[L]
+
+
+def art_path(a):
+    return guides_path(a["lang"]) + a["slug"] + "/"
+
+
+def guide_cards(L):
+    return "".join(f'<a href="{art_path(a)}"><div class="card"><h3>{esc(a["h1"])}</h3><p>{esc(a["desc"])}</p></div></a>'
+                   for a in ARTICLES if a["lang"] == L)
+
+
+def inline(text):
+    return re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', esc(text))
+
+
+def shell(L, title, desc, url, body, ld, alts=None):
+    langs = "".join(f'<a href="{T[k]["path"]}" class="{"on" if k == L else ""}">{ {"en":"EN","zh":"中文","ms":"BM"}[k] }</a>' for k in ("en", "zh", "ms"))
+    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in (alts or []))
+    wa1 = wa(WA1, CTA[L][2])
+    return f"""<!doctype html>
+<html lang="{T[L]['htmllang']}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">{alt}
+<meta property="og:type" content="article"><meta property="og:site_name" content="MN Living">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="{T[L]['path']}"><img src="/img/logo.png" alt="MN Living logo">MN Living</a>
+<nav class="main"><a href="{T[L]['path']}">{HOME[L]}</a><a href="{guides_path(L)}">{esc(GUIDES_H[L])}</a></nav><div class="langs">{langs}</div></div></header>
+<main>{body}
+<div class="art" style="padding-top:0"><div class="ctabox"><b>{esc(CTA[L][0])}</b> {esc(CTA[L][1])}<div class="btns" style="margin-top:14px"><a class="btn wa" href="{wa1}" rel="nofollow">💬 WhatsApp +60 17 483 8187</a></div></div></div>
+</main>
+<footer><div class="wrap row"><div><b style="color:#fff">MN Living</b><br>{esc(T[L]['foot'])}</div>
+<div><a href="{T[L]['path']}">{HOME[L]}</a> · <a href="{guides_path(L)}">{esc(GUIDES_H[L])}</a><br>
+WhatsApp <a href="https://wa.me/{WA1}">+60 17 483 8187</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<a href="{SAME_AS[0]}">Facebook</a> · <a href="{SAME_AS[1]}">Instagram</a> · <a href="{SAME_AS[2]}">YouTube</a></div></div></footer>
+<a class="fab" href="{wa1}" rel="nofollow">💬 WhatsApp</a>
+</body></html>"""
+
+
+def article_page(a):
+    L, url = a["lang"], DOMAIN + art_path(a)
+    out = []
+    for b in a["blocks"]:
+        if b[0] == "h2":
+            out.append(f"<h2>{esc(b[1])}</h2>")
+        elif b[0] == "p":
+            out.append(f"<p>{inline(b[1])}</p>")
+        elif b[0] == "ul":
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in b[1]) + "</ul>")
+    faq = a.get("faq") or []
+    if faq:
+        out.append({"en": "<h2>Questions</h2>", "zh": "<h2>常见问题</h2>", "ms": "<h2>Soalan</h2>"}[L])
+        out += [f"<details><summary>{esc(q)}</summary><p>{esc(x)}</p></details>" for q, x in faq]
+    related = [r for r in ARTICLES if r["lang"] == L and r["slug"] != a["slug"]][:3]
+    if related:
+        out.append(f"<h2>{ {'en': 'More guides', 'zh': '更多文章', 'ms': 'Panduan lain'}[L] }</h2><ul>" +
+                   "".join(f'<li><a href="{art_path(r)}">{esc(r["h1"])}</a></li>' for r in related) + "</ul>")
+    body = (f'<article class="art"><p class="crumb"><a href="{T[L]["path"]}">{HOME[L]}</a> › <a href="{guides_path(L)}">{esc(GUIDES_H[L])}</a></p>'
+            f'<h1>{esc(a["h1"])}</h1><p class="upd">{UPD[L]} {UPDATED} · MN Living</p><p class="lead">{esc(a["lead"])}</p>{"".join(out)}</article>')
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"],
+           "inLanguage": T[L]["htmllang"], "datePublished": UPDATED, "dateModified": UPDATED, "mainEntityOfPage": url,
+           "image": DOMAIN + "/img/hero.jpg",
+           "author": {"@type": "Organization", "name": "MN Living", "url": DOMAIN + "/"},
+           "publisher": {"@type": "Organization", "@id": DOMAIN + "/#org", "name": "MN Living", "logo": {"@type": "ImageObject", "url": DOMAIN + "/img/logo.png"}}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": HOME[L], "item": DOMAIN + T[L]["path"]},
+              {"@type": "ListItem", "position": 2, "name": GUIDES_H[L], "item": DOMAIN + guides_path(L)},
+              {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]}]
+    if faq:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": T[L]["htmllang"],
+                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq]})
+    return shell(L, a["title"], a["desc"], url, body, ld)
+
+
+def guides_index(L):
+    url = DOMAIN + guides_path(L)
+    title = {"en": "Airbnb Management Guides for Trion KL & KL48 | MN Living",
+             "zh": "Trion KL 和 KL48 Airbnb 托管指南 | MN Living",
+             "ms": "Panduan Pengurusan Airbnb Trion KL & KL48 | MN Living"}[L]
+    desc = {"en": "Guides from MN Living, a Superhost Airbnb operator at Trion @ KL: management, co-hosting, choosing an operator, real Trion numbers and a guest guide.",
+            "zh": "MN Living 的 Airbnb 托管文章：Trion 托管、怎么选托管公司、KL48。",
+            "ms": "Panduan MN Living tentang pengurusan Airbnb di Trion @ KL dan KL48."}[L]
+    body = f'<div class="art" style="max-width:1000px"><h1>{esc(GUIDES_H[L])}</h1><p class="lead">{esc(desc)}</p><div class="glist">{guide_cards(L)}</div></div>'
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "inLanguage": T[L]["htmllang"],
+          "hasPart": [{"@type": "Article", "headline": a["h1"], "url": DOMAIN + art_path(a)} for a in ARTICLES if a["lang"] == L]}
+    return shell(L, title, desc, url, body, ld)
 
 
 def main():
@@ -380,10 +494,19 @@ def main():
         d = OUT / t["path"].strip("/")
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(t), encoding="utf-8")
+    for L in T:
+        d = OUT / guides_path(L).strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(guides_index(L), encoding="utf-8")
+    for a in ARTICLES:
+        d = OUT / art_path(a).strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(article_page(a), encoding="utf-8")
     (OUT / "CNAME").write_text("mnliving.my\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
-    urls = "".join(f"<url><loc>{DOMAIN}{T[k]['path']}</loc><changefreq>monthly</changefreq></url>" for k in T)
+    locs = [T[k]["path"] for k in T] + [guides_path(k) for k in T] + [art_path(a) for a in ARTICLES]
+    urls = "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in locs)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     e = T["en"]
     llms = [f"# MN Living", "", f"> {e['desc']}", "",
@@ -396,6 +519,7 @@ def main():
             "", "## Contact", f"- WhatsApp: +{WA1} (https://wa.me/{WA1}), +{WA2}", f"- Email: {EMAIL}",
             f"- Pages: {DOMAIN}/ (English), {DOMAIN}/zh/ (Chinese), {DOMAIN}/ms/ (Malay)", "", "## FAQ"]
     llms += [f"- {q} {a}" for q, a in e["faq"]]
+    llms += ["", "## Guides"] + [f"- [{a['h1']}]({DOMAIN}{art_path(a)}): {a['desc']}" for a in ARTICLES]
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     (OUT / "404.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><a href="/">MN Living</a>', encoding="utf-8")
     print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
