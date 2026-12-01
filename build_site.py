@@ -336,6 +336,7 @@ def page(t):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(t['title'])}</title>
 <meta name="description" content="{esc(t['desc'])}">
+<meta name="msvalidate.01" content="816CC01F6110B21CE90168817A535AC2">
 <link rel="canonical" href="{url}">{alt_links}
 <meta property="og:type" content="website"><meta property="og:site_name" content="MN Living">
 <meta property="og:title" content="{esc(t['title'])}"><meta property="og:description" content="{esc(t['desc'])}">
